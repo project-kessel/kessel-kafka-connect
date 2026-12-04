@@ -1,6 +1,6 @@
 # Leverages Streams for Apache Kafka Images
 # Streams for Apache Kafka 2.9 is based on Apache Kafka 3.9.0 and Strimzi 0.45.x.
-FROM registry.redhat.io/amq-streams/kafka-39-rhel9:2.9.4-27
+FROM registry.redhat.io/amq-streams/kafka-39-rhel9:2.9.4-27@sha256:7d1b62efcc4753244e70d6a224bc03c7fc457333611fd3a88e8a4a589e94c002
 USER root:root
 
 # DEBEZIUM_MAVEN_VERSION = Maven package version (x.x.x.Final)
