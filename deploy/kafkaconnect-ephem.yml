@@ -219,17 +219,23 @@ objects:
   metadata:
     name: kessel-kafka-connect-log4j
   data:
-    log4j.properties: |
-      log4j.rootLogger=${CONNECT_LOG_LEVEL}, stdout
+    log4j2.properties: |
+      rootLogger.level=${CONNECT_LOG_LEVEL}
+      rootLogger.appenderRef.stdout.ref=stdout
 
-      log4j.appender.stdout=org.apache.log4j.ConsoleAppender
-      log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
-      log4j.appender.stdout.layout.ConversionPattern=%d{ISO8601} %-5p [%X{dbz.connectorType}|%X{dbz.connectorContext}] %X{connector.context} %m [%c]%n
+      appender.stdout.type=Console
+      appender.stdout.name=stdout
+      appender.stdout.layout.type=PatternLayout
+      appender.stdout.layout.pattern=%d{yyyy-MM-dd HH:mm:ss,SSS} %-5p [%X{dbz.connectorType}|%X{dbz.connectorContext}] %X{connector.context} %m [%c]%n
 
-      log4j.logger.org.apache.kafka.connect=${CONNECT_LOG_LEVEL}
-      log4j.logger.org.apache.kafka.clients=${CONNECT_LOG_LEVEL}
-      log4j.logger.io.debezium=${DEBEZIUM_LOG_LEVEL}
-      log4j.logger.org.reflections=ERROR
+      logger.connect.name=org.apache.kafka.connect
+      logger.connect.level=${CONNECT_LOG_LEVEL}
+      logger.clients.name=org.apache.kafka.clients
+      logger.clients.level=${CONNECT_LOG_LEVEL}
+      logger.debezium.name=io.debezium
+      logger.debezium.level=${DEBEZIUM_LOG_LEVEL}
+      logger.reflections.name=org.reflections
+      logger.reflections.level=ERROR
 - apiVersion: kafka.strimzi.io/v1beta2
   kind: KafkaConnect
   metadata:
@@ -275,7 +281,7 @@ objects:
       connectContainer:
         env:
         - name: KAFKA_LOG4J_OPTS
-          value: "-Dlog4j.configuration=file:/mnt/log4j/log4j.properties"
+          value: "-Dlog4j2.configurationFile=file:/mnt/log4j/log4j2.properties"
         volumeMounts:
         - name: log4j-config
           mountPath: /mnt/log4j
@@ -374,7 +380,7 @@ parameters:
     value: "1"
   - name: VERSION
     description: Kafka Connect version to use (should match the Kafka version of cluster and connect base image)
-    value: "3.9.0"
+    value: "4.2.0"
   - name: KCTR_ANNOTATION_KEY
     description: Allows setting a single annotation key for connector management, such as restarting a task. Defaults to an ignored value
     value: "kessel/no-op"
